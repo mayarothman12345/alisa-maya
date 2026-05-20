@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World - 80s Retro</title>
+    <!-- ייבוא גופן פיקסלים קלאסי של משחקי רטרו -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #111; /* רקע כהה אבל לא שחור מוחלט */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* עיצוב הקנבס עצמו כמו מסך ארקייד קטן */
+        canvas {
+            background-color: #000;
+            border: 4px solid #ff00ff; /* מסגרת ניאון ורודה */
+            box-shadow: 0 0 20px #ff00ff, inset 0 0 20px #ff00ff; /* אפקט זוהר פנימי וחיצוני */
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- מסך הקנבס שלנו -->
+    <canvas id="retroCanvas" width="800" height="500"></canvas>
+
+    <script>
+        const canvas = document.getElementById('retroCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let frameCount = 0;
+
+        function draw() {
+            // ניקוי המסך בכל פריים עם שקיפות קלה כדי ליצור אפקט של "מריחת תנועה" עדינה
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // ==========================================
+            // ציור ה-HELLO WORLD (עם אנימציית ריחוף)
+            // ==========================================
+            ctx.font = '50px "Press Start 2P"';
+            ctx.textAlign = 'center';
+            
+            // אפקט זריחה (Glow) של ניאון כחול-טורקיז
+            ctx.shadowBlur = 15;
+            ctx.shadowColor = '#00ffff';
+            ctx.fillStyle = '#00ffff';
+            
+            // חישוב תנועת הריחוף למעלה-למטה בעזרת מתמטיקה (סינוס)
+            const floatY = Math.sin(frameCount * 0.05) * 20;
+            ctx.fillText('HELLO WORLD', canvas.width / 2, canvas.height / 2 - 40 + floatY);
+
+            // ==========================================
+            // ציור שם המשתמשת (עם אנימציית הבהוב)
+            // ==========================================
+            ctx.font = '24px "Press Start 2P"';
+            ctx.shadowColor = '#ff00ff'; /* זוהר ורוד למטה */
+            
+            // התנאי הזה גורם לטקסט להופיע ולהיעלם כל 30 פריימים (אפקט Blinking)
+            if (Math.floor(frameCount / 30) % 2 === 0) {
+                ctx.fillStyle = '#ff00ff';
+                ctx.fillText('PLAYER 1: ALISA', canvas.width / 2, canvas.height / 2 + 100);
+            }
+
+            // קידום מונה הפריימים וקריאה מחדש לפונקציה כדי לייצר אנימציה רציפה
+            frameCount++;
+            requestAnimationFrame(draw);
+        }
+
+        // מוודאים שהגופן מהאינטרנט נטען לפני שמתחילים לצייר על הקנבס
+        document.fonts.ready.then(() => {
+            draw();
+        });
+    </script>
+
+</body>
+</html>
